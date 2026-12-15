@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>APN</AssemblyName>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/Core/Apn.Core.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/Windows/Apn.Windows.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/Games/AzurPromilia/Apn.AzurPromilia.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/Plugins/Patrol/Apn.Patrol.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/Plugins/Daily/Apn.Daily.csproj" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <PackageReference Include="OpenCvSharp4.runtime.win.slim" Version="4.14.0.20261127" />
+    <Content Include="../../web/dist/**/*" Link="web/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../Games/AzurPromilia/content/**/*" Link="builtin/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="src/Core/Apn.Core.csproj" />
+  <Project Path="src/Windows/Apn.Windows.csproj" />
+  <Project Path="src/Games/AzurPromilia/Apn.AzurPromilia.csproj" />
+  <Project Path="src/Plugins/Patrol/Apn.Patrol.csproj" />
+  <Project Path="src/Plugins/Daily/Apn.Daily.csproj" />
+  <Project Path="src/Desktop/Apn.Desktop.csproj" />
+  <Project Path="tests/Logic/Apn.Logic.csproj" />
+</Solution>

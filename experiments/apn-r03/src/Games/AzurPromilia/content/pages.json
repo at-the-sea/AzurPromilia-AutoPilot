@@ -1,0 +1,185 @@
+{
+  "version": "0.1.0",
+  "screens": [
+    {
+      "id": "ap:risk",
+      "required": [
+        "risk"
+      ],
+      "overlay": true
+    },
+    {
+      "id": "ap:loading",
+      "required": [
+        "loading"
+      ],
+      "overlay": true
+    },
+    {
+      "id": "ap:combat",
+      "required": [
+        "combat"
+      ],
+      "overlay": true
+    },
+    {
+      "id": "ap:reward",
+      "required": [
+        "settlement"
+      ],
+      "overlay": true
+    },
+    {
+      "id": "ap:reconnect",
+      "required": [
+        "reconnect"
+      ],
+      "overlay": true
+    },
+    {
+      "id": "ap:popup",
+      "required": [
+        "popup"
+      ],
+      "overlay": true
+    },
+    {
+      "id": "ap:detail",
+      "required": [
+        "detail"
+      ],
+      "overlay": false
+    },
+    {
+      "id": "ap:zone",
+      "required": [
+        "zone"
+      ],
+      "overlay": false,
+      "exclude": [
+        "detail"
+      ]
+    },
+    {
+      "id": "ap:map",
+      "required": [
+        "bigMap"
+      ],
+      "overlay": false
+    },
+    {
+      "id": "ap:daily",
+      "required": [
+        "daily"
+      ],
+      "overlay": false
+    },
+    {
+      "id": "ap:menu",
+      "required": [
+        "menu"
+      ],
+      "overlay": false
+    },
+    {
+      "id": "ap:world",
+      "required": [
+        "hud"
+      ],
+      "overlay": false,
+      "exclude": [
+        "menu",
+        "zone",
+        "bigMap",
+        "daily",
+        "detail"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "world-map",
+      "from": "ap:world",
+      "to": "ap:zone",
+      "operation": "map"
+    },
+    {
+      "id": "world-return",
+      "from": "ap:world",
+      "to": "ap:menu",
+      "operation": "return"
+    },
+    {
+      "id": "menu-return",
+      "from": "ap:menu",
+      "to": "ap:world",
+      "operation": "return"
+    },
+    {
+      "id": "menu-openMap",
+      "from": "ap:menu",
+      "to": "ap:zone",
+      "operation": "openMap",
+      "requires": "openMap"
+    },
+    {
+      "id": "menu-openDaily",
+      "from": "ap:menu",
+      "to": "ap:daily",
+      "operation": "openDaily",
+      "requires": "openDaily"
+    },
+    {
+      "id": "world-dailyShortcut",
+      "from": "ap:world",
+      "to": "ap:daily",
+      "operation": "dailyShortcut",
+      "requires": "dailyShortcut"
+    },
+    {
+      "id": "daily-return",
+      "from": "ap:daily",
+      "to": "ap:world",
+      "operation": "return"
+    },
+    {
+      "id": "zone-return",
+      "from": "ap:zone",
+      "to": "ap:world",
+      "operation": "return"
+    },
+    {
+      "id": "map-return",
+      "from": "ap:map",
+      "to": "ap:world",
+      "operation": "return"
+    },
+    {
+      "id": "map-sprout",
+      "from": "ap:map",
+      "to": "ap:zone",
+      "operation": "sprout",
+      "requires": "sprout"
+    },
+    {
+      "id": "zone-worldMap",
+      "from": "ap:zone",
+      "to": "ap:map",
+      "operation": "worldMap",
+      "requires": "worldMap"
+    },
+    {
+      "id": "detail-return",
+      "from": "ap:detail",
+      "to": "ap:zone",
+      "operation": "return"
+    },
+    {
+      "id": "world-mapIcon",
+      "from": "ap:world",
+      "to": "ap:zone",
+      "operation": "mapIcon",
+      "requires": "mapIcon"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/Core/Apn.Core.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../src/Games/AzurPromilia/Apn.AzurPromilia.csproj" />
+  </ItemGroup>
+</Project>
